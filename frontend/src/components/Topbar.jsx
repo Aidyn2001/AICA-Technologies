@@ -1,11 +1,19 @@
 import { useNavigate } from 'react-router-dom'
 
+import { logout } from '../auth'
+
+
 function Topbar() {
   const navigate = useNavigate()
 
+
   const handleLogout = () => {
+
+    logout()
+
     navigate('/login')
   }
+
 
   return (
     <header className="topbar">
@@ -13,6 +21,7 @@ function Topbar() {
       <div className="topbar-left">
 
         <div className="breadcrumb">
+
           <span>
             AICA
           </span>
@@ -24,17 +33,24 @@ function Topbar() {
           <strong>
             Overview
           </strong>
+
         </div>
 
       </div>
+
 
       <div className="topbar-right">
 
         <button
           type="button"
           className="topbar-search"
-          onClick={() => alert('Global search coming soon.')}
+          onClick={() =>
+            alert(
+              'Global search coming soon.'
+            )
+          }
         >
+
           <span>
             ⌕
           </span>
@@ -46,22 +62,33 @@ function Topbar() {
           <kbd>
             /
           </kbd>
+
         </button>
+
 
         <button
           type="button"
           className="notification-button"
-          onClick={() => alert('No new notifications.')}
+          onClick={() =>
+            alert(
+              'No new notifications.'
+            )
+          }
         >
+
           ◌
+
           <span className="notification-dot"></span>
+
         </button>
+
 
         <div className="profile">
 
           <div className="profile-avatar">
             A
           </div>
+
 
           <div className="profile-info">
 
@@ -74,6 +101,7 @@ function Topbar() {
             </div>
 
           </div>
+
 
           <button
             type="button"
@@ -92,5 +120,5 @@ function Topbar() {
   )
 }
 
-export default Topbar
 
+export default Topbar

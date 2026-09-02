@@ -6,50 +6,48 @@ import {
 } from 'react-router-dom'
 
 import Login from './pages/Login'
+import Signup from './pages/Signup'
+import Onboarding from './pages/Onboarding'
+
 import Dashboard from './pages/Dashboard'
 import AIChat from './pages/AIChat'
 
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
 
-import logo from './assets/aica-logo.png'
+import { isAuthenticated } from './auth'
 
 import './App.css'
 
 
-function Signup() {
-  return (
-    <div className="placeholder-page">
+function ProtectedRoute({ children }) {
+  const authenticated = isAuthenticated()
 
-      <div className="placeholder-card">
+  if (!authenticated) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+      />
+    )
+  }
 
-        <div className="placeholder-logo">
-          <img
-            src={logo}
-            alt="AICA Technologies"
-          />
-        </div>
-
-        <h1>
-          Create your AICA account
-        </h1>
-
-        <p>
-          Account registration is coming soon.
-        </p>
-
-        <a href="/login">
-          Return to login
-        </a>
-
-      </div>
-
-    </div>
-  )
+  return children
 }
 
 
-function ApplicationLayout() {
+function ProtectedApplication() {
+  const authenticated = isAuthenticated()
+
+  if (!authenticated) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+      />
+    )
+  }
+
   return (
     <div className="application">
 
@@ -129,7 +127,12 @@ function ApplicationLayout() {
 
             <Route
               path="*"
-              element={<Navigate to="/app" replace />}
+              element={
+                <Navigate
+                  to="/app"
+                  replace
+                />
+              }
             />
 
           </Routes>
@@ -151,7 +154,12 @@ function App() {
 
         <Route
           path="/"
-          element={<Navigate to="/login" replace />}
+          element={
+            <Navigate
+              to="/login"
+              replace
+            />
+          }
         />
 
         <Route
@@ -165,13 +173,27 @@ function App() {
         />
 
         <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute>
+              <Onboarding />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/app/*"
-          element={<ApplicationLayout />}
+          element={<ProtectedApplication />}
         />
 
         <Route
           path="*"
-          element={<Navigate to="/login" replace />}
+          element={
+            <Navigate
+              to="/login"
+              replace
+            />
+          }
         />
 
       </Routes>
