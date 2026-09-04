@@ -57,3 +57,27 @@ marimo/_lsp/
 __marimo__/
 
 .streamlit/secrets.toml
+# ==================================================
+# AICA local files
+# ==================================================
+
+instance/
+backend/instance/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+.env.*
+
+# Local spreadsheets / test files
+*.xlsx
+*.xls
+*.ods
+.~lock.*
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

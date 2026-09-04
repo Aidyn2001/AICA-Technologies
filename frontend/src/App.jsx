@@ -11,6 +11,7 @@ import Onboarding from './pages/Onboarding'
 
 import Dashboard from './pages/Dashboard'
 import AIChat from './pages/AIChat'
+import Products from './pages/Products'
 
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
@@ -82,11 +83,7 @@ function ProtectedApplication() {
 
             <Route
               path="products"
-              element={
-                <div className="coming-soon">
-                  Products is coming soon.
-                </div>
-              }
+              element={<Products />}
             />
 
             <Route

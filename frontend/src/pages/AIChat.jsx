@@ -47,6 +47,62 @@ function AIChat() {
   // =====================================================
 
   const createAIResponse = async (message) => {
+
+    const storedUser =
+      localStorage.getItem("aica_user")
+
+
+    let userId = null
+    let businessId = null
+
+
+    if (storedUser) {
+
+      try {
+
+        const user =
+          JSON.parse(storedUser)
+
+
+        userId =
+          user.id ||
+          null
+
+
+        businessId =
+          user.business_id ||
+          null
+
+      } catch (error) {
+
+        console.error(
+          "Unable to read AICA user:",
+          error
+        )
+
+      }
+
+    }
+
+
+    if (!userId) {
+
+      throw new Error(
+        "No authenticated AICA user was found. Please log in again."
+      )
+
+    }
+
+
+    if (!businessId) {
+
+      throw new Error(
+        "No AICA business was found for this user. Please complete your business setup."
+      )
+
+    }
+
+
     const response = await fetch(
       "http://127.0.0.1:5050/chat",
       {
@@ -58,20 +114,35 @@ function AIChat() {
 
         body: JSON.stringify({
           message,
-          user_id: "aidyn",
+
+          user_id: userId,
+
+          business_id: businessId,
         }),
       }
     )
 
 
+    const data =
+      await response.json()
+
+
     if (!response.ok) {
+
+      console.error(
+        "AICA API error:",
+        response.status,
+        data
+      )
+
+
       throw new Error(
+        data.error ||
+        data.message ||
         `AICA API error: ${response.status}`
       )
+
     }
-
-
-    const data = await response.json()
 
 
     return {
@@ -79,7 +150,10 @@ function AIChat() {
 
       sender: "ai",
 
-      text: data.response,
+      text:
+        data.message ||
+        data.response ||
+        "AICA returned an empty response.",
 
       time: "Just now",
     }
@@ -91,7 +165,10 @@ function AIChat() {
   // =====================================================
 
   const sendMessage = async (messageText) => {
-    const message = messageText.trim()
+
+    const message =
+      messageText.trim()
+
 
     if (!message || isTyping) return
 
@@ -112,6 +189,7 @@ function AIChat() {
       userMessage,
     ])
 
+
     setInput("")
 
     setIsTyping(true)
@@ -119,9 +197,10 @@ function AIChat() {
 
     try {
 
-      const aiMessage = await createAIResponse(
-        message
-      )
+      const aiMessage =
+        await createAIResponse(
+          message
+        )
 
 
       setMessages((current) => [
@@ -143,6 +222,7 @@ function AIChat() {
         sender: "ai",
 
         text:
+          error.message ||
           "I'm sorry, but I couldn't connect to the AICA AI engine. Please try again.",
 
         time: "Just now",
@@ -226,10 +306,11 @@ function AIChat() {
     if (isTyping) return
 
 
-    const messageIndex = messages.findIndex(
-      (message) =>
-        message.id === messageId
-    )
+    const messageIndex =
+      messages.findIndex(
+        (message) =>
+          message.id === messageId
+      )
 
 
     if (messageIndex === -1) return
@@ -254,6 +335,7 @@ function AIChat() {
         break
 
       }
+
     }
 
 
@@ -298,6 +380,7 @@ function AIChat() {
         sender: "ai",
 
         text:
+          error.message ||
           "I'm sorry, I couldn't regenerate that response. Please try again.",
 
         time: "Just now",
@@ -330,7 +413,8 @@ function AIChat() {
   }
 
 
-  const showWelcome = messages.length === 0
+  const showWelcome =
+    messages.length === 0
 
 
   return (

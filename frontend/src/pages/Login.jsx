@@ -306,8 +306,9 @@ function Login() {
                 localStorage.setItem(
                   'aica_user',
                   JSON.stringify({
-                    id: 'developer',
+                    id: 1,
                     email: 'developer@aica.local',
+                    business_id: 1,
                     role: 'developer',
                   })
                 )
